@@ -6,7 +6,7 @@ let tareas = [];
 
 // Función principal - menú
 async function menu() {
-    console.log(chalk.cyan.bold('\n📋 GESTOR DE TAREAS\n'));
+    console.log(chalk.cyan.bold('\n GESTOR DE TAREAS\n'));
 
     const { opcion } = await inquirer.prompt([
         {
@@ -14,11 +14,11 @@ async function menu() {
             name: 'opcion',
             message: '¿Qué deseas hacer?',
             choices: [
-                '➕ Agregar tarea',
-                '📄 Ver tareas',
-                '✅ Completar tarea',
-                '🗑️  Eliminar tarea',
-                '🚪 Salir'
+                'Agregar tarea',
+                'Ver tareas',
+                'Completar tarea',
+                'Eliminar tarea',
+                'Salir'
             ]
         }
     ]);
@@ -28,17 +28,17 @@ async function menu() {
         case '➕ Agregar tarea':
             await agregarTarea();
             break;
-        case '📄 Ver tareas':
+        case 'Ver tareas':
             verTareas();
             break;
-        case '✅ Completar tarea':
+        case 'Completar tarea':
             await completarTarea();
             break;
-        case '🗑️  Eliminar tarea':
+        case 'Eliminar tarea':
             await eliminarTarea();
             break;
-        case '🚪 Salir':
-            console.log(chalk.yellow('\n👋 ¡Hasta luego!\n'));
+        case 'Salir':
+            console.log(chalk.yellow('\n¡Hasta luego!\n'));
             process.exit();
     }
 
@@ -58,21 +58,21 @@ async function agregarTarea() {
     ]);
 
     tareas.push({ nombre, completada: false });
-    console.log(chalk.green(`\n✅ Tarea "${nombre}" agregada!\n`));
+    console.log(chalk.green(`\n Tarea "${nombre}" agregada!\n`));
 }
 
 // Ver todas las tareas
 function verTareas() {
     if (tareas.length === 0) {
-        console.log(chalk.red('\n❌ No hay tareas registradas.\n'));
+        console.log(chalk.red('\n No hay tareas registradas.\n'));
         return;
     }
 
-    console.log(chalk.cyan('\n📋 Lista de tareas:'));
+    console.log(chalk.cyan('\n Lista de tareas:'));
     tareas.forEach((tarea, index) => {
         const estado = tarea.completada
-            ? chalk.green('✅ Completada')
-            : chalk.yellow('⏳ Pendiente');
+            ? chalk.green(' Completada')
+            : chalk.yellow(' Pendiente');
         console.log(`  ${index + 1}. ${tarea.nombre} - ${estado}`);
     });
     console.log('');
@@ -81,7 +81,7 @@ function verTareas() {
 // Marcar tarea como completada
 async function completarTarea() {
     if (tareas.length === 0) {
-        console.log(chalk.red('\n❌ No hay tareas para completar.\n'));
+        console.log(chalk.red('\n No hay tareas para completar.\n'));
         return;
     }
 
@@ -96,13 +96,13 @@ async function completarTarea() {
 
     const encontrada = tareas.find(t => t.nombre === tarea);
     encontrada.completada = true;
-    console.log(chalk.green(`\n🎉 ¡"${tarea}" marcada como completada!\n`));
+    console.log(chalk.green(`\n ¡"${tarea}" marcada como completada!\n`));
 }
 
 // Eliminar una tarea
 async function eliminarTarea() {
     if (tareas.length === 0) {
-        console.log(chalk.red('\n❌ No hay tareas para eliminar.\n'));
+        console.log(chalk.red('\n No hay tareas para eliminar.\n'));
         return;
     }
 
@@ -116,7 +116,7 @@ async function eliminarTarea() {
     ]);
 
     tareas = tareas.filter(t => t.nombre !== tarea);
-    console.log(chalk.red(`\n🗑️  Tarea "${tarea}" eliminada.\n`));
+    console.log(chalk.red(`\n  Tarea "${tarea}" eliminada.\n`));
 }
 
 // Iniciar el programa
